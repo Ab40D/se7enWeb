@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+* {
+  font-family: 'Outfit', sans-serif;
+}
+:root {
+  --purple: #a78bfa;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Premium dark aesthetic matching reference */
+.dark {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Custom components for portfolio */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #c084fc;
+}
+
+.nav-link.active {
+  color: #a78bfa;
+}
+
+.section-header {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.project-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+              box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1),
+              border-color 0.2s ease;
+  border: 1px solid #27272a;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border-color: #3f3f46;
+}
+
+.skill-badge {
+  transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+  border: 1px solid #27272a;
+}
+
+.skill-badge:hover {
+  border-color: #a78bfa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+.hero-photo {
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+  border: 1px solid #27272a;
+}
+
+.status-bar {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+}
+
+.quote-box {
+  background-color: #18181b;
+  border: 1px solid #27272a;
+}
+
+.tech-tag {
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background-color: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 0.25rem;
+}
+
+.geometric-square {
+  border: 2px solid #a78bfa;
+  opacity: 0.7;
+}
+
+/* Smooth animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* GitHub-style contribution graph */
+.contribution-graph {
+  display: grid;
+  grid-template-columns: repeat(52, 1fr);
+  gap: 2px;
+}
+
+.contribution-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: #27272a;
+  transition: background-color 0.2s ease;
+}
+
+.contribution-cell.level-1 { background-color: #312e81; }
+.contribution-cell.level-2 { background-color: #4338ca; }
+.contribution-cell.level-3 { background-color: #6366f1; }
+.contribution-cell.level-4 { background-color: #a5b4fc; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .portfolio-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
